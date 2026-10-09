@@ -587,6 +587,7 @@ GameObject:
   - component: {fileID: 883934811}
   - component: {fileID: 883934810}
   - component: {fileID: 883934809}
+  - component: {fileID: 883934812}
   m_Layer: 0
   m_Name: SM_Bld_Base_Wall_Trim_01 (3)
   m_TagString: Untagged
@@ -687,6 +688,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 883934807}
   m_Mesh: {fileID: 3996987011743150010, guid: 5b6b02b9b57fcd549814f0ba5d8d8868, type: 3}
+--- !u!114 &883934812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883934807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a597ee1204ca3f44cab29e8f666210c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionReporter
 --- !u!1 &1365915957
 GameObject:
   m_ObjectHideFlags: 0
@@ -699,6 +712,7 @@ GameObject:
   - component: {fileID: 1365915961}
   - component: {fileID: 1365915960}
   - component: {fileID: 1365915959}
+  - component: {fileID: 1365915962}
   m_Layer: 0
   m_Name: SM_Bld_Base_Wall_Trim_01
   m_TagString: Untagged
@@ -799,6 +813,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1365915957}
   m_Mesh: {fileID: 3996987011743150010, guid: 5b6b02b9b57fcd549814f0ba5d8d8868, type: 3}
+--- !u!114 &1365915962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1365915957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a597ee1204ca3f44cab29e8f666210c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionReporter
 --- !u!1 &1439009728
 GameObject:
   m_ObjectHideFlags: 0
@@ -955,6 +981,7 @@ GameObject:
   - component: {fileID: 1716911044}
   - component: {fileID: 1716911043}
   - component: {fileID: 1716911042}
+  - component: {fileID: 1716911045}
   m_Layer: 0
   m_Name: SM_Bld_Base_Wall_Trim_01 (1)
   m_TagString: Untagged
@@ -1055,6 +1082,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1716911040}
   m_Mesh: {fileID: 3996987011743150010, guid: 5b6b02b9b57fcd549814f0ba5d8d8868, type: 3}
+--- !u!114 &1716911045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1716911040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a597ee1204ca3f44cab29e8f666210c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionReporter
 --- !u!1 &1733201157
 GameObject:
   m_ObjectHideFlags: 0
@@ -1371,6 +1410,7 @@ GameObject:
   - component: {fileID: 1819150913}
   - component: {fileID: 1819150912}
   - component: {fileID: 1819150911}
+  - component: {fileID: 1819150914}
   m_Layer: 0
   m_Name: SM_Bld_Base_Wall_Trim_01 (2)
   m_TagString: Untagged
@@ -1471,6 +1511,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1819150909}
   m_Mesh: {fileID: 3996987011743150010, guid: 5b6b02b9b57fcd549814f0ba5d8d8868, type: 3}
+--- !u!114 &1819150914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819150909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a597ee1204ca3f44cab29e8f666210c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionReporter
 --- !u!1001 &4315227062793693617
 PrefabInstance:
   m_ObjectHideFlags: 0
