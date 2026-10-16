@@ -1,6 +1,6 @@
 using UnityEngine;
-
 using UnityEngine.InputSystem;
+using Unity.Mathematics;
 
 
 
@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
 {
 
     public float moveSpeed = 5f;
+    public float rotationSpeed = 10f;
 
 
 
@@ -72,9 +73,7 @@ public class PlayerController : MonoBehaviour
 
     {
 
-        Vector3 movement =
-
-            new Vector3(moveInput.x, 0f, moveInput.y);
+        Vector3 movement = new Vector3(moveInput.x, 0f, moveInput.y);
 
 
 
@@ -89,6 +88,15 @@ public class PlayerController : MonoBehaviour
             movement * moveSpeed * Time.fixedDeltaTime
 
         );
+
+        if (movement.sqrMagnitude > 0.0001f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(movement);
+
+            Quaternion smoothRotation = Quaternion.Slerp(rb.rotation, targetRotation,rotationSpeed * Time.fixedDeltaTime);
+
+            rb.MoveRotation(smoothRotation);
+        }
 
     }
 
