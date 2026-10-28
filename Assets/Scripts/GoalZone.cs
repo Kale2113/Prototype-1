@@ -6,15 +6,10 @@ public class GoalZone : MonoBehaviour
     {
         if (other.CompareTag("DeliveryObject"))
         {
-            Debug.Log("Successful Delivery!");
+            Debug.Log("Destroyed!");
 
-            DeliveryObject delivery =
-                 other.GetComponent<DeliveryObject>();
-
-            if (delivery != null)
-            {
-                delivery.ResetDelivery();
-            }
+             Destroy(other.gameObject);
+            
         }
     }
 }
