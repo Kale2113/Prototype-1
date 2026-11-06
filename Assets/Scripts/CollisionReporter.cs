@@ -2,11 +2,15 @@ using UnityEngine;
 
 public class CollisionReporter : MonoBehaviour
 {
-    void OnCollisionEnter(Collision collision)
+    public GoalZone goalZone;
+
+    void OnCollisionEnter(Collision collision) // reports collision
     {
-        Debug.Log(
-            "Collision with: " +
-            collision.gameObject.name
-        );
+        if (collision.gameObject.CompareTag("DeliveryObject"))
+        {
+            Debug.Log("Successful delivery!");
+
+            goalZone.RegisterDelivery(collision.gameObject); //sends to register delivery
+        }
     }
 }

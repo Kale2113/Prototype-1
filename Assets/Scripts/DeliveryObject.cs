@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class DeliveryObject : MonoBehaviour
+public class DeliveryObject : MonoBehaviour // for when delivery objects had a respawn point could lowkey get rid of this but would need to remake force push
 {
     public Transform resetPoint;
 

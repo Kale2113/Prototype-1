@@ -1,32 +1,56 @@
 
 using UnityEngine;
 using System.Collections;
+using TMPro;
 
 public class CoreManager : MonoBehaviour
 {
+    [Header("Core Health")]
+    public int maxDamage = 3;
     private int damage = 0;
 
-    public int maxDamage = 3;
+    public int CurrentLives
+    {
+        get { return maxDamage - damage; }
+    }
+
+    [Header("Core Light")]
     public Light coreLight;
+
+    public float firstBlinkInterval = 1.0f;
+    public float secondBlinkInterval = 0.25f;
+
+    [Header("Managers")]
     public SpawnManager spawnManager;
 
-    public float firstBlinkInterval = 1.0f; // first hit blinking
-    public float secondBlinkInterval = 0.25f; // second hit blinking
+    [Header("UI")]
+    public TMP_Text livesText;
+    public TMP_Text loseText;
 
     private Coroutine blinkCoroutine;
+    private bool isGameOver = false;
 
     void Start()
     {
-        // Find a Light on this object or one of its children
         if (coreLight == null)
         {
             coreLight = GetComponentInChildren<Light>();
+        }
+
+        UpdateLivesUI();
+
+        if (loseText != null)
+        {
+            loseText.gameObject.SetActive(false);
         }
     }
 
     void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag("DeliveryObject")) // checks for barrel tag
+        if (isGameOver)
+            return;
+
+        if (!other.CompareTag("DeliveryObject"))
             return;
 
         Debug.Log("Core damaged");
@@ -34,6 +58,8 @@ public class CoreManager : MonoBehaviour
         Destroy(other.gameObject);
 
         damage++;
+
+        UpdateLivesUI();
 
         if (damage == 1)
         {
@@ -43,9 +69,19 @@ public class CoreManager : MonoBehaviour
         {
             StartBlinking(secondBlinkInterval);
         }
-        else if (damage >= maxDamage)
+
+        if (damage >= maxDamage)
         {
             GameOver();
+        }
+    }
+
+    void UpdateLivesUI()
+    {
+        if (livesText != null)
+        {
+            livesText.text = "CORE INTEGRITY: " + CurrentLives
+                + " / " + maxDamage;
         }
     }
 
@@ -73,31 +109,38 @@ public class CoreManager : MonoBehaviour
 
     void GameOver()
     {
-        //stop the blinking
+        isGameOver = true;
+
         if (blinkCoroutine != null)
         {
             StopCoroutine(blinkCoroutine);
             blinkCoroutine = null;
         }
-        // switch  light color to red
+
         if (coreLight != null)
         {
             coreLight.enabled = true;
             coreLight.color = Color.red;
         }
-        // switch material color to red
+
         Renderer coreRenderer = GetComponent<Renderer>();
 
         if (coreRenderer != null)
         {
             coreRenderer.material.color = Color.red;
         }
-        // disable spawn on core destruction
+
         if (spawnManager != null)
         {
-            spawnManager.enabled = false;
+            spawnManager.StopSpawning();
         }
 
-        Debug.Log("Game over");
+        if (loseText != null)
+        {
+            loseText.gameObject.SetActive(true);
+            loseText.text = "YOU LOSE :(";
+        }
+
+        Debug.Log("GAME OVER!");
     }
 }
