@@ -532,7 +532,6 @@ GameObject:
   - component: {fileID: 450922330}
   - component: {fileID: 450922329}
   - component: {fileID: 450922328}
-  - component: {fileID: 450922327}
   - component: {fileID: 450922332}
   - component: {fileID: 450922331}
   m_Layer: 0
@@ -557,18 +556,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1179438338}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!114 &450922327
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 450922325}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9b20d5e9c3760540aa7b5ebda071fe1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::spawner
 --- !u!65 &450922328
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1056,6 +1043,7 @@ RectTransform:
   - {fileID: 428639418}
   - {fileID: 1793422597}
   - {fileID: 1753775410}
+  - {fileID: 733069640}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1063,6 +1051,143 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &733069639
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 733069640}
+  - component: {fileID: 733069642}
+  - component: {fileID: 733069641}
+  m_Layer: 5
+  m_Name: timerText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &733069640
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733069639}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 646813975}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 233.87, y: -373.52}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &733069641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733069639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 'time:'
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 36
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &733069642
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733069639}
+  m_CullTransparentMesh: 1
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1237,7 +1362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a597ee1204ca3f44cab29e8f666210c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionReporter
-  goalZone: {fileID: 1154877618}
+  GameManager: {fileID: 998153966}
 --- !u!1 &987177492
 GameObject:
   m_ObjectHideFlags: 0
@@ -1455,7 +1580,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 998153965}
-  - component: {fileID: 998153964}
+  - component: {fileID: 998153966}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1463,28 +1588,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &998153964
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 998153963}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f843c72505ff26943b73eff6ef1e5365, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnManager
-  prefab: {fileID: 3838928496863668470, guid: 2a99c0f16522e904687c3d8fb6e4a074, type: 3}
-  spawnPoints:
-  - {fileID: 450922326}
-  - {fileID: 1704312258}
-  - {fileID: 1903316946}
-  - {fileID: 987177493}
-  spawnRate: 2.92
-  spawnSpeed: 10
-  blinkInterval: 0.2
-  blinkDuration: 1
 --- !u!4 &998153965
 Transform:
   m_ObjectHideFlags: 0
@@ -1500,6 +1603,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &998153966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 998153963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf58ab90426398e4581cac5ae01398dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  maxDamage: 3
+  coreLight: {fileID: 1774050096}
+  firstBlinkInterval: 0.46
+  secondBlinkInterval: 0.2
+  livesText: {fileID: 1753775411}
+  loseText: {fileID: 1793422598}
+  deliveryText: {fileID: 1528395633}
+  winText: {fileID: 428639419}
+  deflects: 0
+  prefab: {fileID: 3838928496863668470, guid: 2a99c0f16522e904687c3d8fb6e4a074, type: 3}
+  spawnPoints:
+  - {fileID: 450922326}
+  - {fileID: 1704312258}
+  - {fileID: 1903316946}
+  - {fileID: 987177493}
+  spawnRate: 1.68
+  spawnSpeed: 15.07
+  blinkInterval: 0.12
+  blinkDuration: 0.22
+  winTime: 10.9
+  timerText: {fileID: 733069641}
 --- !u!1 &1154877616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1509,7 +1645,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1154877617}
-  - component: {fileID: 1154877618}
   m_Layer: 0
   m_Name: hazard zone
   m_TagString: Untagged
@@ -1536,23 +1671,6 @@ Transform:
   - {fileID: 883934808}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1154877618
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1154877616}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c5e6d09abaa8f584093f18a71c16c1c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GoalZone
-  deliveries: 0
-  deliveriesToWin: 10
-  deliveryText: {fileID: 1528395633}
-  winText: {fileID: 428639419}
-  spawnManager: {fileID: 998153964}
 --- !u!1 &1179438337
 GameObject:
   m_ObjectHideFlags: 0
@@ -1713,7 +1831,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a597ee1204ca3f44cab29e8f666210c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionReporter
-  goalZone: {fileID: 1154877618}
+  GameManager: {fileID: 998153966}
 --- !u!1 &1439009728
 GameObject:
   m_ObjectHideFlags: 0
@@ -2297,7 +2415,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a597ee1204ca3f44cab29e8f666210c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionReporter
-  goalZone: {fileID: 1154877618}
+  GameManager: {fileID: 998153966}
 --- !u!1 &1733201157
 GameObject:
   m_ObjectHideFlags: 0
@@ -2640,7 +2758,6 @@ GameObject:
   - component: {fileID: 1774050096}
   - component: {fileID: 1774050095}
   - component: {fileID: 1774050102}
-  - component: {fileID: 1774050101}
   m_Layer: 0
   m_Name: core
   m_TagString: Untagged
@@ -2835,25 +2952,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1774050101
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1774050094}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6dcb50889281a404992e3cc6d9a38930, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CoreManager
-  maxDamage: 3
-  coreLight: {fileID: 1774050096}
-  firstBlinkInterval: 0.51
-  secondBlinkInterval: 0.25
-  spawnManager: {fileID: 998153964}
-  livesText: {fileID: 1753775411}
-  loseText: {fileID: 1793422598}
 --- !u!114 &1774050102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2866,7 +2964,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a597ee1204ca3f44cab29e8f666210c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionReporter
-  goalZone: {fileID: 0}
+  GameManager: {fileID: 0}
 --- !u!1 &1793422596
 GameObject:
   m_ObjectHideFlags: 0
@@ -3129,7 +3227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a597ee1204ca3f44cab29e8f666210c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionReporter
-  goalZone: {fileID: 1154877618}
+  GameManager: {fileID: 998153966}
 --- !u!1 &1903316945
 GameObject:
   m_ObjectHideFlags: 0

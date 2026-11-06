@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CollisionReporter : MonoBehaviour
 {
-    public GoalZone goalZone;
+    public GameManager GameManager;
 
     void OnCollisionEnter(Collision collision) // reports collision
     {
@@ -10,7 +10,7 @@ public class CollisionReporter : MonoBehaviour
         {
             Debug.Log("Successful delivery!");
 
-            goalZone.RegisterDelivery(collision.gameObject); //sends to register delivery
+            GameManager.RegisterDeflect(collision.gameObject); //sends to register delivery
         }
     }
 }

@@ -6,13 +6,16 @@ public class ForcePush : MonoBehaviour
 
     private void OnTriggerEnter(Collider other) // if it hits a delivery object launches it in the direction player faces
     {
-        Rigidbody rb = other.GetComponent<Rigidbody>();
-        if (rb != null)
+        if (other.CompareTag("DeliveryObject"))
         {
-            DeliveryObject core = other.GetComponent<DeliveryObject>();
 
-            rb.AddForce(transform.forward * launchForce, ForceMode.Impulse);
 
+            Rigidbody rb = other.GetComponent<Rigidbody>();
+            if (rb != null)
+            {
+                rb.AddForce(transform.forward * launchForce, ForceMode.Impulse);
+
+            }
         }
     }
 }
