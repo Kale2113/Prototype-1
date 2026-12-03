@@ -120,7 +120,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!136 &6951949158969334904
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -140,10 +140,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.40043294
-  m_Height: 0.9714538
+  m_Radius: 0.4295544
+  m_Height: 0.9714537
   m_Direction: 1
-  m_Center: {x: 0.00000020861633, y: 0.4857269, z: 0.000000014901163}
+  m_Center: {x: 0.02912169, y: 0.48572683, z: 0}
 --- !u!108 &3074387640007608727
 Light:
   m_ObjectHideFlags: 0

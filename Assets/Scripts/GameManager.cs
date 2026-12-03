@@ -1,11 +1,13 @@
-using UnityEngine;
 using System.Collections;
-using TMPro;
 using System.Collections.Generic;
+using System.Security.Cryptography;
+using TMPro;
+using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     [Header("Core")]
+    public GameObject core;
     public int maxDamage = 3;
     private int damage = 0;
 
@@ -229,10 +231,11 @@ public class GameManager : MonoBehaviour
     {
         isSpawning = false;
         StopAllCoroutines();
+        DespawnAllBarrels();
         enabled = false;
     }
 
-    private void OnTriggerEnter(Collider other)
+    public void HandleCoreDamage(Collider other)
     {
         if (isGameOver)
             return;
@@ -328,6 +331,18 @@ public class GameManager : MonoBehaviour
         }
 
         Debug.Log("GAME OVER!");
+    }
+
+    void DespawnAllBarrels()
+    {
+        GameObject[] barrels = GameObject.FindGameObjectsWithTag("DeliveryObject");
+
+        foreach (GameObject barrel in barrels)
+        {
+            Destroy(barrel);
+        }
+
+        Debug.Log("All remaining barrels have been despawned.");
     }
 }
 
