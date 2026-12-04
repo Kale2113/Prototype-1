@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
     public GameObject core;
     public int maxDamage = 3;
     private int damage = 0;
+    public Renderer coreRenderer;
+    public Material gameOverMaterial;
 
     public int CurrentLives
     {
@@ -29,7 +31,7 @@ public class GameManager : MonoBehaviour
     private Coroutine blinkCoroutine;
     private bool isGameOver = false;
 
-    [Header("Deflect Counter")]
+    [Header("Deflect Counter")] //for score
     public int deflects = 0;
 
    
@@ -100,7 +102,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void UpdateTimer()
+    void UpdateTimer() 
     {
         if (!timerRunning || isGameOver || hasWon)
             return;
@@ -301,6 +303,11 @@ public class GameManager : MonoBehaviour
     {
         isGameOver = true;
 
+        if (coreRenderer != null && gameOverMaterial != null)
+        {
+            coreRenderer.material = gameOverMaterial;
+        }
+
         if (blinkCoroutine != null)
         {
             StopCoroutine(blinkCoroutine);
@@ -311,13 +318,6 @@ public class GameManager : MonoBehaviour
         {
             coreLight.enabled = true;
             coreLight.color = Color.red;
-        }
-
-        Renderer coreRenderer = GetComponent<Renderer>();
-
-        if (coreRenderer != null)
-        {
-            coreRenderer.material.color = Color.red;
         }
 
        StopSpawning();

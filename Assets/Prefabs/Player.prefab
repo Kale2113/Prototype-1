@@ -312,13 +312,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7179978269946124983}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.6733787, y: -0, z: -0, w: 0.73929775}
-  m_LocalPosition: {x: 0.67361, y: 0.74, z: 0.4739499}
-  m_LocalScale: {x: 0.5003127, y: 1, z: 0.51043}
+  m_LocalRotation: {x: 0.6855946, y: -0, z: -0, w: 0.72798353}
+  m_LocalPosition: {x: 0.61120033, y: 0.70280004, z: 0.61590004}
+  m_LocalScale: {x: 0.37553468, y: 1.2648925, z: 0.4099457}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7702042640004219084}
   m_Father: {fileID: 2537883473690408535}
-  m_LocalEulerAnglesHint: {x: 84.657, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 86.565, y: 0, z: 0}
 --- !u!33 &6710014341563619144
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -399,3 +400,34 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!1 &8240362233400047825
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7702042640004219084}
+  m_Layer: 0
+  m_Name: fire point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7702042640004219084
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8240362233400047825}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.997, z: -0.021}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7973857177821240323}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
