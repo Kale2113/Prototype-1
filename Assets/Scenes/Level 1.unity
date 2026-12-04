@@ -2158,6 +2158,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3092816811359422134, guid: 18403b7f9f4259542973c386847d785f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3092816811359422134, guid: 18403b7f9f4259542973c386847d785f, type: 3}
       propertyPath: m_TagString
       value: Shield
       objectReference: {fileID: 0}

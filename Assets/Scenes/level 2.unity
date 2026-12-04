@@ -241,26 +241,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d7357b719ed59f943a891d22f401322c, type: 3}
---- !u!1 &305506602 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1168554903385345160, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-  m_PrefabInstance: {fileID: 1402419293}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &305506609
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 305506602}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a3259693f453ab4e96d0fc404db041d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectileLauncher
-  projectilePrefab: {fileID: 8740463978693556904, guid: 4c1495408dd3028479be1b3e32cc214a, type: 3}
-  firePoint: {fileID: 1490479243}
-  launchForce: 25.8
 --- !u!1 &437910134 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1522163150211889769, guid: 51f94b197985330479e9d49d27de5fd8, type: 3}
@@ -310,6 +290,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Bld_Base_Wall_Trim_01 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1740393312784091228, guid: fb915c3220ae2f74dbb28c74b248f3ec, type: 3}
+      propertyPath: GameManager
+      value: 
+      objectReference: {fileID: 1387982827}
     - target: {fileID: 7624111497883617254, guid: fb915c3220ae2f74dbb28c74b248f3ec, type: 3}
       propertyPath: m_LocalScale.x
       value: 36.8
@@ -371,6 +355,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Bld_Base_Wall_Trim_01 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1740393312784091228, guid: fb915c3220ae2f74dbb28c74b248f3ec, type: 3}
+      propertyPath: GameManager
+      value: 
+      objectReference: {fileID: 1387982827}
     - target: {fileID: 7624111497883617254, guid: fb915c3220ae2f74dbb28c74b248f3ec, type: 3}
       propertyPath: m_LocalScale.x
       value: 42.5
@@ -703,7 +691,7 @@ MonoBehaviour:
   spawnSpeed: 20
   blinkInterval: 0.12
   blinkDuration: 0.22
-  winTime: 10
+  winTime: 13.82
   timerText: {fileID: 2060812941}
 --- !u!4 &1387982828
 Transform:
@@ -728,6 +716,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1059073539898269062, guid: 18403b7f9f4259542973c386847d785f, type: 3}
+      propertyPath: dashForce
+      value: 20.51
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059073539898269062, guid: 18403b7f9f4259542973c386847d785f, type: 3}
+      propertyPath: dashCooldown
+      value: 5.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1059073539898269062, guid: 18403b7f9f4259542973c386847d785f, type: 3}
+      propertyPath: dashDuration
+      value: 0.07
+      objectReference: {fileID: 0}
     - target: {fileID: 1168554903385345160, guid: 18403b7f9f4259542973c386847d785f, type: 3}
       propertyPath: m_Name
       value: Player
@@ -788,49 +788,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.x
       value: -90
       objectReference: {fileID: 0}
-    - target: {fileID: 7973857177821240323, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.37553468
-      objectReference: {fileID: 0}
-    - target: {fileID: 7973857177821240323, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.2648925
-      objectReference: {fileID: 0}
-    - target: {fileID: 7973857177821240323, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.4099457
-      objectReference: {fileID: 0}
-    - target: {fileID: 7973857177821240323, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.61120033
-      objectReference: {fileID: 0}
-    - target: {fileID: 7973857177821240323, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.70280004
-      objectReference: {fileID: 0}
-    - target: {fileID: 7973857177821240323, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.61590004
-      objectReference: {fileID: 0}
-    - target: {fileID: 7973857177821240323, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.72798353
-      objectReference: {fileID: 0}
-    - target: {fileID: 7973857177821240323, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.6855946
-      objectReference: {fileID: 0}
-    - target: {fileID: 7973857177821240323, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 86.565
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1168554903385345160, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 305506609}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18403b7f9f4259542973c386847d785f, type: 3}
 --- !u!1001 &1409361804
 PrefabInstance:
@@ -844,6 +805,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Bld_Base_Wall_Trim_01 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 1740393312784091228, guid: fb915c3220ae2f74dbb28c74b248f3ec, type: 3}
+      propertyPath: GameManager
+      value: 
+      objectReference: {fileID: 1387982827}
     - target: {fileID: 7624111497883617254, guid: fb915c3220ae2f74dbb28c74b248f3ec, type: 3}
       propertyPath: m_LocalScale.x
       value: 36.8
@@ -893,11 +858,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fb915c3220ae2f74dbb28c74b248f3ec, type: 3}
---- !u!4 &1490479243 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7702042640004219084, guid: 18403b7f9f4259542973c386847d785f, type: 3}
-  m_PrefabInstance: {fileID: 1402419293}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1530199234
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -967,6 +927,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Bld_Base_Wall_Trim_01
       objectReference: {fileID: 0}
+    - target: {fileID: 1740393312784091228, guid: fb915c3220ae2f74dbb28c74b248f3ec, type: 3}
+      propertyPath: GameManager
+      value: 
+      objectReference: {fileID: 1387982827}
     - target: {fileID: 7624111497883617254, guid: fb915c3220ae2f74dbb28c74b248f3ec, type: 3}
       propertyPath: m_LocalScale.x
       value: 42.6
