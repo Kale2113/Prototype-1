@@ -6,6 +6,19 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance { get; private set; }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
+
     [Header("Core")]
     public GameObject core;
     public int maxDamage = 3;
@@ -184,14 +197,13 @@ public class GameManager : MonoBehaviour
 
     public void RegisterDeflect(GameObject deliveryObject) // called by collission reporter to track dflected delivery objects
     {
-        if (hasWon || deliveryObject == null)
+        if (isGameOver || hasWon || deliveryObject == null)
             return;
 
         // Prevent counting the same object twice
         if (!processedDeliveries.Add(deliveryObject.GetInstanceID()))
             return;
 
-        Destroy(deliveryObject);
 
         deflects++;
 
@@ -344,5 +356,8 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("All remaining barrels have been despawned.");
     }
+
+   
+
 }
 

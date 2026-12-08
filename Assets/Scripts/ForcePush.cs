@@ -16,6 +16,12 @@ public class ForcePush : MonoBehaviour
                 rb.AddForce(transform.forward * launchForce, ForceMode.Impulse);
 
             }
+            int barrelID = other.gameObject.GetInstanceID();
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.RegisterDeflect(other.gameObject);
+            }
         }
     }
 }

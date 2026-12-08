@@ -8,9 +8,9 @@ public class CollisionReporter : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("DeliveryObject"))
         {
-            Debug.Log("Successful delivery!");
+            Debug.Log("hit wall");
 
-            GameManager.RegisterDeflect(collision.gameObject); //sends to register delivery
+            Destroy(collision.gameObject);
         }
     }
 }
