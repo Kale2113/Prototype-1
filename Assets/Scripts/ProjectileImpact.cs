@@ -10,5 +10,12 @@ public class ProjectileImpact : MonoBehaviour
             target.Hit();
             Destroy(gameObject);
         }
+        else if (collision.gameObject.CompareTag("DeliveryObject"))
+        {
+            Destroy(collision.gameObject);
+            Destroy(gameObject);
+        }
     }
+
+
 }
