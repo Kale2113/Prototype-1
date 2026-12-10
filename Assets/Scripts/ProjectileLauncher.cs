@@ -1,5 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
+using UnityEngine.UI;
+using System.Collections;
 public class ProjectileLauncher : MonoBehaviour
 {
     [Header("Projectile")]
@@ -18,9 +21,21 @@ public class ProjectileLauncher : MonoBehaviour
     public float reloadTime = 2f; // Time to reload
     private bool isReloading = false;
 
+    [Header("UI")]
+    public TMP_Text ammoText;
+    public Image reloadCircle;
+
     private void Start()
     {
         currentAmmo = magazineSize;
+
+        UpdateAmmoUI();
+
+        if (reloadCircle != null)
+        {
+            reloadCircle.fillAmount = 0f;
+            reloadCircle.gameObject.SetActive(false);
+        }
     }
     
     void Update()
@@ -66,6 +81,8 @@ public class ProjectileLauncher : MonoBehaviour
 
         nextFireTime = Time.time + cooldown;
 
+        UpdateAmmoUI();
+
         Debug.Log("Ammo: " + currentAmmo + "/" + magazineSize);
 
         // Automatically reload when magazine is empty
@@ -77,14 +94,52 @@ public class ProjectileLauncher : MonoBehaviour
 
     System.Collections.IEnumerator Reload()
     {
+        if (isReloading || currentAmmo >= magazineSize)
+            yield break;
+
         isReloading = true;
+        float elapsed = 0f;
+
+        if (reloadCircle != null)
+        {
+            reloadCircle.gameObject.SetActive(true);
+            reloadCircle.fillAmount = 0f;
+        }
+
+        // Animate reload circle
+        while (elapsed < reloadTime)
+        {
+            elapsed += Time.deltaTime;
+
+            if (reloadCircle != null)
+            {
+                reloadCircle.fillAmount =
+                    Mathf.Clamp01(elapsed / reloadTime);
+            }
+
+            yield return null;
+        }
 
         Debug.Log("Reloading. . . .");
 
-        yield return new WaitForSeconds(reloadTime);
-
         currentAmmo = magazineSize;
+        UpdateAmmoUI();
+
+        if (reloadCircle != null)
+        {
+            reloadCircle.fillAmount = 0f;
+            reloadCircle.gameObject.SetActive(false);
+        }
 
         isReloading = false;
+        Debug.Log("Reload complete!");
+    }
+
+    void UpdateAmmoUI()
+    {
+        if (ammoText != null)
+        {
+            ammoText.text = currentAmmo + " / " + magazineSize;
+        }
     }
 }

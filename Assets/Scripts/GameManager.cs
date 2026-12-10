@@ -255,10 +255,7 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Score: " + deflects);
     }
-    void UpdateScoreShotUI()
-    {
-
-    }
+   
 
     void WinGame() // win method
     {
