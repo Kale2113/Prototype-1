@@ -40,6 +40,8 @@ public class GameManager : MonoBehaviour
     public TMP_Text loseText;
     public TMP_Text deliveryText;
     public TMP_Text winText;
+    
+
 
     private Coroutine blinkCoroutine;
     private bool isGameOver = false;
@@ -205,19 +207,57 @@ public class GameManager : MonoBehaviour
             return;
 
 
-        deflects++;
+        //deflects++;
 
-        UpdateScoreUI();
+        // UpdateScoreUI();
+        AddScore(1);
 
         Debug.Log("Deflects: " + deflects);
     }
 
-    void UpdateScoreUI() // update score
+    void UpdateScoreUI() // update score from deflects
     {
         if (deliveryText != null)
         {
-            deliveryText.text = "Deflected: " + deflects;
+            deliveryText.text = "Score: " + deflects;
         }
+
+    }
+
+    public void RegisterBarrelDestroyed()
+    {
+        if (isGameOver || hasWon) return;
+
+        AddScore(2);
+    }
+
+    public void RegisterTargetDestroyed()
+    {
+        if (isGameOver || hasWon)
+            return;
+
+        AddScore(2);
+    }
+
+    public void RegisterTargetExplosion()
+    {
+        if (isGameOver || hasWon)
+            return;
+
+        AddScore(3);
+    }
+
+    private void AddScore(int points)
+    {
+        deflects += points;
+
+        UpdateScoreUI();
+
+        Debug.Log("Score: " + deflects);
+    }
+    void UpdateScoreShotUI()
+    {
+
     }
 
     void WinGame() // win method

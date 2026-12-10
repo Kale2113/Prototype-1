@@ -12,6 +12,8 @@ public class ProjectileImpact : MonoBehaviour
         }
         else if (collision.gameObject.CompareTag("DeliveryObject"))
         {
+            GameManager.Instance.RegisterBarrelDestroyed();
+
             Destroy(collision.gameObject);
             Destroy(gameObject);
         }

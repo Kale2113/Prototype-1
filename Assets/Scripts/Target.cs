@@ -19,8 +19,14 @@ public class Target : MonoBehaviour
 
         if (health <= 0)
         {
+            GameManager.Instance.RegisterTargetDestroyed();
             Destroy(gameObject);
             healthBar.gameObject.SetActive(false);
+
+            if (healthBar != null)
+            {
+                healthBar.gameObject.SetActive(false);
+            }
         }
     }
 }
