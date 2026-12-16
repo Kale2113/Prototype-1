@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class GameManager : MonoBehaviour
     private int damage = 0;
     public Renderer coreRenderer;
     public Material gameOverMaterial;
+    public Transform coreTransform;
 
     public int CurrentLives
     {
@@ -40,6 +42,9 @@ public class GameManager : MonoBehaviour
     public TMP_Text loseText;
     public TMP_Text deliveryText;
     public TMP_Text winText;
+    public Button nextLevel;
+    public Button Main_Menu;
+    public Button Try_Again;
     
 
 
@@ -76,6 +81,14 @@ public class GameManager : MonoBehaviour
     private bool timerRunning = false;
     public TMP_Text timerText;
 
+    [Header("Explosion Effects")]
+    public ParticleSystem coreHitExplosion;
+    public ParticleSystem gameOverExplosion;
+
+    [Header("Explosion Sizes")]
+    public float coreExplosionSize = 1f;
+    public float gameOverExplosionSize = 3f;
+
     void Start()
     {
         if (coreLight == null)
@@ -95,6 +108,21 @@ public class GameManager : MonoBehaviour
         if (winText != null)
         {
             winText.gameObject.SetActive(false); // hide victory text
+        }
+
+        if (nextLevel != null)
+        {
+            nextLevel.gameObject.SetActive(false);
+        }
+
+        if (Main_Menu != null)
+        {
+            Main_Menu.gameObject.SetActive(false);
+        }
+
+        if (Try_Again != null)
+        {
+            Try_Again.gameObject.SetActive(false);
         }
 
         remainingTime = winTime;
@@ -255,9 +283,9 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Score: " + deflects);
     }
-   
 
-    void WinGame() // win method
+
+    void WinGame()
     {
         if (hasWon || isGameOver)
             return;
@@ -273,9 +301,22 @@ public class GameManager : MonoBehaviour
             winText.text = "YOU WIN!";
         }
 
+        if (nextLevel != null)
+        {
+            nextLevel.gameObject.SetActive(true);
+        }
+
+        if (Main_Menu != null)
+        {
+            Main_Menu.gameObject.SetActive(true);
+        }
+
+        if (Try_Again != null)
+        {
+            Try_Again.gameObject.SetActive(true);
+        }
+
         Debug.Log("YOU WIN!");
-
-
     }
 
     public void StopSpawning() // stop spawning when game end condition reached
@@ -295,6 +336,15 @@ public class GameManager : MonoBehaviour
             return;
 
         Debug.Log("Core damaged");
+
+        if (coreHitExplosion != null)
+        {
+            Instantiate(
+                coreHitExplosion,
+                other.transform.position,
+                Quaternion.identity
+            ).transform.localScale = Vector3.one * coreExplosionSize;
+        }
 
         Destroy(other.gameObject);
 
@@ -352,6 +402,15 @@ public class GameManager : MonoBehaviour
     {
         isGameOver = true;
 
+        if (gameOverExplosion != null && coreTransform != null)
+        {
+            Instantiate(
+                gameOverExplosion,
+                coreTransform.position,
+                Quaternion.identity
+            ).transform.localScale = Vector3.one * gameOverExplosionSize;
+        }
+
         if (coreRenderer != null && gameOverMaterial != null)
         {
             coreRenderer.material = gameOverMaterial;
@@ -379,6 +438,9 @@ public class GameManager : MonoBehaviour
             loseText.text = "YOU LOSE :(";
         }
 
+        Main_Menu.gameObject.SetActive(true);
+        Try_Again.gameObject.SetActive(true);
+
         Debug.Log("GAME OVER!");
     }
 
@@ -393,6 +455,8 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("All remaining barrels have been despawned.");
     }
+
+    
 
    
 

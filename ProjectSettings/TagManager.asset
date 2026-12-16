@@ -6,6 +6,7 @@ TagManager:
   tags:
   - DeliveryObject
   - Shield
+  - Target
   layers:
   - Default
   - TransparentFX

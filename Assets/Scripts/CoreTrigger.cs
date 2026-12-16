@@ -16,5 +16,7 @@ public class CoreTrigger : MonoBehaviour
         {
             Debug.LogError("CoreTrigger: GameManager not assigned!");
         }
+
+        
     }
 }
