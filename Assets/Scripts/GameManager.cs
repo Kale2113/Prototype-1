@@ -50,6 +50,7 @@ public class GameManager : MonoBehaviour
 
     private Coroutine blinkCoroutine;
     private bool isGameOver = false;
+    private SpawnManager spawnManager;
 
     [Header("Deflect Counter")] //for score
     public int deflects = 0;
@@ -59,7 +60,7 @@ public class GameManager : MonoBehaviour
     private bool hasWon = false; // win value
 
     private HashSet<int> processedDeliveries = new HashSet<int>(); // stores unique values to prevent delivery objects from being counted twice
-
+    private Coroutine spawnCoroutine;
 
     public GameObject prefab; // barrel prefab
     public Transform[] spawnPoints; // spawn point array
@@ -127,6 +128,8 @@ public class GameManager : MonoBehaviour
 
         remainingTime = winTime;
         timerRunning = true;
+
+        spawnManager = FindFirstObjectByType<SpawnManager>();
     }
 
     private void Update()
@@ -141,7 +144,7 @@ public class GameManager : MonoBehaviour
         if (spawnTimer >= spawnRate) // check of enough time has passed to begin another spawn sequence
         {
             spawnTimer -= spawnRate;
-            StartCoroutine(BlinkAndSpawn()); //resets spawn timer and starts spawning sequence
+            spawnCoroutine = StartCoroutine(BlinkAndSpawn()); //resets spawn timer and starts spawning sequence
         }
     }
 
@@ -207,7 +210,11 @@ public class GameManager : MonoBehaviour
             // Restore the light's original state
             spawnerLight.enabled = originalState;
         }
-
+        if (isGameOver || hasWon)
+        {
+            isSpawning = false;
+            yield break;
+        }
         // Spawn after the warning blink
         GameObject spawnedObject = Instantiate(
             prefab,
@@ -294,6 +301,12 @@ public class GameManager : MonoBehaviour
         timerRunning = false;
 
         StopSpawning();
+        DestroyAllEnemies();
+        DespawnAllBarrels();
+        if (spawnManager != null)
+        {
+            spawnManager.StopSpawning();
+        }
 
         if (winText != null)
         {
@@ -319,12 +332,21 @@ public class GameManager : MonoBehaviour
         Debug.Log("YOU WIN!");
     }
 
-    public void StopSpawning() // stop spawning when game end condition reached
+    public void StopSpawning()
     {
         isSpawning = false;
-        StopAllCoroutines();
+
+        // NEW: Stop the actual running spawning coroutine
+        if (spawnCoroutine != null)
+        {
+            StopCoroutine(spawnCoroutine);
+            spawnCoroutine = null;
+        }
+
+        // Destroy remaining delivery objects
         DespawnAllBarrels();
-        enabled = false;
+
+        Debug.Log("DELIVERY OBJECT SPAWNING STOPPED!");
     }
 
     public void HandleCoreDamage(Collider other)
@@ -398,7 +420,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void GameOver()
+    public void GameOver()
     {
         isGameOver = true;
 
@@ -427,24 +449,41 @@ public class GameManager : MonoBehaviour
             coreLight.enabled = true;
             coreLight.color = Color.red;
         }
-
-       StopSpawning();
+        DespawnAllBarrels();
+        StopSpawning();
         timerRunning = false;
 
+        DestroyAllEnemies();
+        if (spawnManager != null)
+        {
+            spawnManager.StopSpawning();
+        }
 
+        // Activate Game Over UI
         if (loseText != null)
         {
             loseText.gameObject.SetActive(true);
             loseText.text = "YOU LOSE :(";
         }
 
-        Main_Menu.gameObject.SetActive(true);
-        Try_Again.gameObject.SetActive(true);
+        // NEW: Activate buttons safely
+        if (Main_Menu != null)
+        {
+            Main_Menu.gameObject.SetActive(true);
+            Main_Menu.interactable = true;
+        }
+
+        if (Try_Again != null)
+        {
+            Try_Again.gameObject.SetActive(true);
+            Try_Again.interactable = true;
+        }
+
 
         Debug.Log("GAME OVER!");
     }
 
-    void DespawnAllBarrels()
+    public void DespawnAllBarrels()
     {
         GameObject[] barrels = GameObject.FindGameObjectsWithTag("DeliveryObject");
 
@@ -456,9 +495,18 @@ public class GameManager : MonoBehaviour
         Debug.Log("All remaining barrels have been despawned.");
     }
 
-    
+    public void DestroyAllEnemies()
+    {
+        GameObject[] enemies =
+            GameObject.FindGameObjectsWithTag("Target");
 
-   
+        foreach (GameObject enemy in enemies)
+        {
+            Destroy(enemy);
+        }
+    }
+
+
 
 }
 

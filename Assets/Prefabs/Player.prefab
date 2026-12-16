@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 4233087616777433506}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -174,7 +174,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileLauncher
   projectilePrefab: {fileID: 8740463978693556904, guid: 4c1495408dd3028479be1b3e32cc214a, type: 3}
   firePoint: {fileID: 7702042640004219084}
-  launchForce: 25.8
+  launchForce: 30.1
+  cooldown: 0.5
+  magazineSize: 3
+  reloadTime: 2
+  ammoText: {fileID: 0}
+  reloadCircle: {fileID: 0}
 --- !u!1 &3092816811359422134
 GameObject:
   m_ObjectHideFlags: 0
@@ -300,7 +305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee1c090ed221e8348b654dd784295af9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForcePush
-  launchForce: 25.1
+  launchForce: 28
 --- !u!1 &7179978269946124983
 GameObject:
   m_ObjectHideFlags: 0

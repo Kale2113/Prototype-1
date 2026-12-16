@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Mathematics;
+using System.Collections;
 
 
 
@@ -11,8 +12,16 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed = 5f;
     public float rotationSpeed = 10f;
 
+    // NEW: Speed powerup settings
+    [Header("Speed Powerup")]
+    public float speedBoostAmount = 5f;
+    public float speedBoostDuration = 5f;
+
+    private Coroutine speedBoostCoroutine;
 
 
+    // NEW
+    private float normalMoveSpeed;
     private Rigidbody rb;
 
     private Vector2 moveInput;

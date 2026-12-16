@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Level 1.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
+    path: Assets/Scenes/Level 1.5.unity
+    guid: 018497f9446cb8c43a27e464e37d51f5
+  - enabled: 1
     path: Assets/Scenes/Level Select.unity
     guid: 8b92311ba08b3e9408d3f95c48f551bb
   - enabled: 1
@@ -19,7 +22,7 @@ EditorBuildSettings:
     guid: ea72df7a091f7be48a623a1d21185bb5
   - enabled: 1
     path: Assets/Scenes/Endless.unity
-    guid: f6cd0803a3f9a404bbf1eb7072304640
+    guid: 23f783db961ee15489876260b713d53d
   - enabled: 1
     path: Assets/Scenes/Credits.unity
     guid: ae4e6376d395dda4b8355984999f0048

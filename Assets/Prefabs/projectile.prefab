@@ -156,7 +156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileImpact
   explosionEffect: {fileID: 3157864112147116108, guid: fca430fe4034d3145b691232b5321167, type: 3}
-  explosionSize: 3.05
+  explosionSize: 4.08
 --- !u!108 &2843023706910631462
 Light:
   m_ObjectHideFlags: 0

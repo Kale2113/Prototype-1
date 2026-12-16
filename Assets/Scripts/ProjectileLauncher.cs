@@ -142,4 +142,6 @@ public class ProjectileLauncher : MonoBehaviour
             ammoText.text = currentAmmo + " / " + magazineSize;
         }
     }
+
+    
 }

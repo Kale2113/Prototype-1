@@ -9,7 +9,10 @@ public class LevelSelect : MonoBehaviour
     {
         SceneManager.LoadScene("Level 1");
     }
-
+    public void Level1_5()
+    {
+        SceneManager.LoadScene("Level 1.5");
+    }
     public void Level2()
     {
         SceneManager.LoadScene("Level 2");
@@ -20,7 +23,7 @@ public class LevelSelect : MonoBehaviour
         SceneManager.LoadScene("Main Menu");
     }
 
-    public void Reset()
+    public void ResetLevel()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
